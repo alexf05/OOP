@@ -115,7 +115,7 @@ class Point {
         this.j = j;
     }
     // TODO [3]: add "showDetails()"
-    public String showDetails() {
+    public String toString() {
         return "(" + this.i + ", " + this.j + ")";
     }
     // TODO [4]: add "changeCoords()""
@@ -127,31 +127,59 @@ class Point {
 
 class Polygon {
     // TODO [0]: add fields
-    private n;
+    private int n;
+    private Point[] p;
     // TODO [1]: add constructors
     Polygon(int n) {
-        Point []p = new Point[n];
-    }
-    Polygon(int []v) {
 
+        this.n = n;
+        p = new Point[n];
+    }
+    Polygon(float []v) {
+        this.n = v.length / 2;
+        p = new Point[n];
+        for(int i = 0; i < n; i++) {
+            p[i] = new Point(v[2 * i], v[2 * i + 1]);
+        }
     }
     // TODO [2]: add "showDetails()"
+    public String showDetails() {
+        return Arrays.toString(this.p);
+    }
 }
 
 class ContBancar {
     // TODO [0]: add fields (Hint: static and non-static)
-
+    private String name;
+    private int sold;
+    private static double dobanda = 0;
     // TODO [1]: add constructor
-
+    public ContBancar(String nume, int sold) {
+        this.name = new String (nume);
+        this.sold = sold;
+    }
     // TODO [2]: add "showDetails()"
-
+    public String showDetails() {
+//        Titular [NUME] are in cont [SUMA] RON si o dobanda de [dobanda]."
+        return "Titular " + this.name + " are in cont " + this.sold + " RON si o dobanda de " +
+                this.calculateDobanda() + ".";
+    }
     // TODO [3]: add "depositSold()"
-
+    public void depositSold(int s) {
+        this.sold += s;
+    }
     // TODO [4]: add "extractSold()"
-
+    public void extractSold(int s) {
+        this.sold -= s;
+    }
     // TODO [5]: add "setDobandaAnuala()"
-
+    public static void setDobandaAnuala (double d) {
+        ContBancar.dobanda = d;
+    }
     // TODO [6]: add "calculateDobanda()"
+    public double calculateDobanda() {
+        return this.sold * dobanda / 100;
+    }
 }
 
 public class Main {
@@ -175,8 +203,8 @@ public class Main {
 
         // -------TASK 4-------
         // TODO: Uncomment the code after implementing the task.
-        // ContBancar cont1 = new ContBancar("Gigel", 1000);
-        // ContBancar cont2 = new ContBancar("Mihai", 1500);
+         ContBancar cont1 = new ContBancar("Gigel", 1000);
+         ContBancar cont2 = new ContBancar("Mihai", 1500);
         // --------------------
 
         switch(task) {
@@ -223,14 +251,14 @@ public class Main {
                 System.out.println(p.showDetails());
                 break;
             case 4:
-                // System.out.println(cont1.showDetails());
-                // System.out.println(cont2.showDetails());
+                 System.out.println(cont1.showDetails());
+                 System.out.println(cont2.showDetails());
 
-                // cont1.depositSold(500);
-                // cont2.extractSold(300);
-                // ContBancar.setDobandaAnuala(30);
-                // System.out.println(cont1.showDetails());
-                // System.out.println(cont2.showDetails());
+                 cont1.depositSold(500);
+                 cont2.extractSold(300);
+                 ContBancar.setDobandaAnuala(30);
+                 System.out.println(cont1.showDetails());
+                 System.out.println(cont2.showDetails());
                 break;
         }
     }
