@@ -142,6 +142,7 @@ class Polygon {
             p[i] = new Point(v[2 * i], v[2 * i + 1]);
         }
     }
+    
     // TODO [2]: add "showDetails()"
     public String showDetails() {
         return Arrays.toString(this.p);
